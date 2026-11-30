@@ -1,6 +1,7 @@
 # Opportunity Atlas — Living Product Specification
 
-> **Status:** v0.1 · Draft for founder review · Last updated 2026-11-30
+> **Status:** v0.2 · Draft for founder review · Last updated 2026-11-30
+> **Companion docs:** [MODEL.md](./MODEL.md) (conceptual model, information architecture, data model)
 > **Owner:** Founder (sole user) · **Co-authored with:** Claude (strategy, UX architecture, engineering)
 > **How to use this doc:** This is the single source of truth. Every meaningful change to direction lands here first, with a line in the [Changelog](#13-changelog) and, if it's a choice between alternatives, an entry in the [Decision Log](#12-decision-log). Sections marked **⚠ Assumption** are unvalidated and must be tested, not trusted.
 
@@ -46,6 +47,8 @@ What it feels like to use: a calm, private studio where ideas are welcome, nothi
         ▲                                                  │
         └──────────── learning feeds future signals ───────┘
 ```
+
+**How the loop maps to the model (see MODEL.md):** Signals are untyped captures that get triaged into typed nodes. *Opportunity*, *Thesis* and *Decision* are **stages and records of one Opportunity node**, not separate objects. A *Bet* is an **Experiment** node. Around the loop sits a graph of Assets (you), Topics, Audiences, Problems, Solutions and Gaps (the world). It feeds divergence and gives every opportunity its "why me".
 
 - **Signal** — a raw observation, frustration, idea, link, conversation snippet. Zero friction, zero judgment.
 - **Opportunity** — a signal shaped into *a problem, for someone, worth solving*. Can connect multiple signals (your synthesis strength).
@@ -195,18 +198,25 @@ The weekly converge is the heartbeat. If it doesn't happen, the product has fail
 6. **Not a product to sell — yet.** The temptation to turn Atlas into a startup will be strong. It must enter the pipeline as a signal like everything else and pass the same gates. Until then it is a personal tool.
 7. **Not a motivation app.** No streaks, gamification or nagging beyond the weekly ritual. Respect the founder's life.
 8. **Not optimizing for idea volume.** Capturing more ideas is not success.
+9. **No configurable ontology.** No user-defined node types or relations. The relation grammar changes only through this spec.
+10. **No whole-graph visualisation.** Exploration is always focused on a neighbourhood (1–2 hops). The hairball is mesmerising and generates nothing.
 
 ---
 
 ## 9. Product scope by phase
 
 ### Phase 0 — Paper prototype (now → 2 weeks) · *no code*
-Run the loop manually to validate it before building. A single markdown file or spreadsheet with: Signals, Opportunities, Theses, Bets (max 3), Decisions. Hold two weekly converge sessions. **Exit criteria:** at least one bet designed with kill criteria; at least 3 kills; a list of friction points that software would genuinely remove.
+Run the loop manually to validate it before building. A spreadsheet with two tabs, **Nodes** and **Links**, using the MODEL.md types and relation vocabulary, plus the litmus questions on a card. Hold two weekly converge sessions. **Exit criteria:** at least one bet designed with kill criteria; at least 3 kills; a list of friction points that software would genuinely remove.
 
 ### Phase 1 — Atlas v0 (≤ 20 build hours)
-- Quick capture (mobile-friendly web, works offline)
-- Pipeline board: Signal → Opportunity → Thesis → Bet → Decision
-- Gate checklist + score card on Thesis
+> **⚠ Budget risk (v0.2):** the graph model makes v0 bigger. We're keeping the 20-hour budget and cutting presentation instead: list-based node pages, no spatial graph view, no matrix until Phase 2. If it still doesn't fit, the prompts engine is cut next.
+
+- Quick capture (mobile-friendly web, works offline) → Signal inbox with triage-to-type
+- Nodes + links store with the relation grammar (MODEL.md §7)
+- Node page template: fields, prompts from missing links, grouped connections (MODEL.md §6.2). **Rendered as a list, not a visual graph.**
+- "Assemble opportunity from here" on every landscape node
+- Pipeline board by Opportunity stage, with viability lights (MODEL.md §4.5)
+- Gate checklist + score card at the *thesis* stage
 - Bet template with time box, hours budget, success signal, kill criteria
 - WIP limit enforcement (3 active bets)
 - Weekly converge flow (guided 30-min sequence)
@@ -218,6 +228,8 @@ Run the loop manually to validate it before building. A single markdown file or 
 - AI "connect the dots" — clusters signals into candidate opportunities across domains
 - Parked-item revisit triggers (date or condition)
 - Portfolio view: hours by bet, balance across shapes and risk
+- Spatial Neighbourhood view, Lens filter, Audience × Problem Matrix (MODEL.md §6.3)
+- Reawakening of parked opportunities when new evidence lands (MODEL.md §5.4)
 
 ### Later / maybe
 Voice capture while driving · Advisor share links · Pattern review across past decisions ("you tend to kill ideas at the Access gate").
@@ -260,9 +272,16 @@ These are the inputs that most change the design. Answers go into Section 2 and 
 | D3 | 2026-11-30 | Hard WIP limit of 3 active bets | No limit; limit of 1 | 1 is too brittle for a divergent thinker; >3 exceeds realistic weekly hours |
 | D4 | 2026-11-30 | Local-first static PWA, no backend in v0 | Hosted SaaS stack; Notion/Airtable | Zero ops, privacy, fits GitHub Pages, honours Principle 8 |
 | D5 | 2026-11-30 | Atlas is a personal tool; commercialization is a non-goal until it passes its own gates | Plan for multi-user from day one | Prevents the meta-trap; keeps scope tiny |
+| D6 | 2026-11-30 | Generic **nodes + links** schema with a controlled relation grammar | A table per entity plus join tables; a graph database | Many-to-many everywhere at no schema cost; one config drives validation, inverse labels and prompts |
+| D7 | 2026-11-30 | Collapse 13 requested concepts into 10 node types (+ Signal): Skill/Identity/Experience/Network → Asset.kind; Industry → Topic.kind; Interest → Topic.myInterest | One type per concept | Fewer decisions at triage; nothing becomes unrepresentable |
+| D8 | 2026-11-30 | Links carry no properties; a relationship that needs evidence is promoted to a node (Gap, Opportunity) | Weighted / attributed edges | Avoids edges-on-edges; keeps evidence attached to things that can be tested |
+| D9 | 2026-11-30 | Hypotheses attach to the lowest-level node they concern, and evidence rolls up to opportunities | Hypotheses only on opportunities | Research compounds across ideas instead of being trapped in one |
+| D10 | 2026-11-30 | Viability is computed from five evidence-level lights (desirability, value, reach, feasibility, fit) | Subjective viability score | Makes convergence objective; enthusiasm can't count as evidence |
+| D11 | 2026-11-30 | Capture is untyped; typing happens at triage | Typed capture forms | Typing is a convergent act; capture must stay under 10 seconds |
 
 ---
 
 ## 13. Changelog
 
+- **v0.2 — 2026-11-30** — Added MODEL.md (conceptual model, five distinctions, relation grammar, evidence ladder, viability, IA, data model). Mapped the core loop onto the model. Revised Phase 0/1/2 scope. Added non-goals 9–10 and decisions D6–D11. Flagged build-budget risk (§9).
 - **v0.1 — 2026-11-30** — Initial draft: challenges, vision, persona, JTBD, principles, evaluation model, rituals, success criteria, non-goals, phases, technical approach, open questions, decision log.
